@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!--
+=================================================================
+  HOW TO USE THIS TEMPLATE
+=================================================================
+  1. Drop this file as index.html inside each generation folder:
+       dinos/index.html      boomer/index.html
+       genx/index.html       millennials/index.html
+       genz/index.html       alpha/index.html
+ 
+  2. Replace every  src="../images/GENERATION/imgN.jpg"
+     with your real filenames, keeping the "../images/FOLDER/" prefix.
+     Example for millennials/index.html:
+       src="../images/millennials/img1.jpg"  …  img9.jpg
+ 
+  3. That's it — all other links and CSS are already correct.
+=================================================================
+-->
+<title>CAPTCHA</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+ 
+body {
+  background-color: #b48ce0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'DM Sans', sans-serif;
+}
+ 
+.card-wrap {
+  position: relative;
+  width: 340px;
+}
+.card-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  background: #9ab800;
+  border: 2.5px solid #000;
+  transform: translate(8px, 8px);
+  z-index: 0;
+}
+.card {
+  position: relative;
+  z-index: 1;
+  background: #ccf000;
+  border: 2.5px solid #000;
+  border-radius: 20px;
+  padding: 22px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+ 
+.captcha-title {
+  font-size: 2.6rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  background: linear-gradient(180deg,
+    #e8edf5 0%, #ffffff 18%, #a8b8d0 38%,
+    #d0dce8 55%, #6880a0 72%, #c0cfe0 88%, #8898b8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  -webkit-text-stroke: 0.5px rgba(0,0,0,0.35);
+  line-height: 1;
+}
+ 
+.prompt {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #111;
+  line-height: 1.35;
+}
+ 
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.cell {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 8px;
+  border: 2px solid #000;
+  overflow: hidden;
+  cursor: pointer;
+  background: #d4d4d4;
+}
+.cell img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: saturate(0.9);
+  transition: filter 0.15s ease;
+  pointer-events: none;
+}
+.cell.selected {
+  border-color: #0066ff;
+  border-width: 3px;
+}
+.cell.selected img {
+  filter: saturate(1.2) brightness(1.05);
+}
+.cell.selected::after {
+  content: '✓';
+  position: absolute;
+  top: 5px;
+  left: 7px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 0 4px #0044cc, 0 1px 2px #000;
+  pointer-events: none;
+}
+ 
+.verify-row { display: flex; justify-content: flex-end; }
+.verify-btn-wrap { position: relative; }
+.verify-btn-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  background: #7aa8cc;
+  border: 2.5px solid #000;
+  transform: translate(5px, 5px);
+  z-index: 0;
+}
+.verify-btn {
+  position: relative;
+  z-index: 1;
+  background: #aac8e8;
+  border: 2.5px solid #000;
+  border-radius: 10px;
+  padding: 12px 32px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #000;
+  cursor: pointer;
+  transition: transform 0.08s ease;
+}
+.verify-btn:hover  { transform: translate(2px, 2px); }
+.verify-btn:active { transform: translate(5px, 5px); }
+</style>
+</head>
+<body>
+ 
+<div class="card-wrap">
+  <div class="card">
+ 
+    <img src="../images/captcha.png" alt="CAPTCHA" style="width: 100%; display: block;" />
+    <p class="prompt">Choose images that remind you of your&nbsp;"childhood"</p>
+ 
+    <!-- Replace GENERATION with your folder name e.g. millennials -->
+    <div class="grid">
+      <div class="cell" onclick="toggleSelect(this)"><img src="../images/genz/ -48.jpg" alt="" /></div>
+      <div class="cell" onclick="toggleSelect(this)"><img src="../images/genz/919faf58e75f9566d4076700808b164b.jpg" alt="" /></div>
+      <div class="cell" onclick="toggleSelect(this)"><img src="../images/genz/cc1d0ebbde181492fa78c18b4c3ed785.jpg" alt="" /></div>
+      <div class="cell" onclick="toggleSelect(this)"><img src="../images/genz/ce59d02880b77c07e38349b2c187bd0f.jpg" alt="" /></div>
+      <div class="cell" onclick="toggleSelect(this)"><img src="../images/genz/d81ac3d3b86adab3084b4bfd72c71f7a.jpg" alt="" /></div>
+      <div class="cell" onclick="toggleSelect(this)"><img src="../images/genz/IMG_1464.JPG" alt="" /></div>
+      <div class="cell" onclick="toggleSelect(this)"><img src="../images/genz/IMG_1480.JPG" alt="" /></div>
+      <div class="cell" onclick="toggleSelect(this)"><img src="../images/genz/Legos.jpg" alt="" /></div>
+      <div class="cell" onclick="toggleSelect(this)"><img src="../images/genz/wooo.jpg" alt="" /></div>
+    </div>
+ 
+    <div class="verify-row">
+      <div class="verify-btn-wrap">
+        <!-- Goes to the shared explain page -->
+        <button class="verify-btn" onclick="handleVerify()">VERIFY</button>
+      </div>
+    </div>
+ 
+  </div>
+</div>
+ 
+<script>
+  function toggleSelect(cell) {
+    cell.classList.toggle('selected');
+  }
+  function handleVerify() {
+    const selected = document.querySelectorAll('.cell.selected');
+    if (selected.length === 0) {
+      alert('Please select at least one image.');
+      return;
+    }
+    window.location.href = '../explain/index.html';
+  }
+</script>
+ 
+</body>
+</html>
